@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Tools - Free Online Tools</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: #2196f3;
+      color: white;
+      padding: 20px;
+    }
+    nav {
+      margin: 15px 0;
+    }
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #2196f3;
+      font-weight: bold;
+    }
+    .tool {
+      display: none;
+      padding: 30px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #2196f3;
+      color: white;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #1976d2;
+    }
+    #counter, #cpsCount, #timerDisplay {
+      font-size: 3rem;
+      margin: 20px 0;
+      color: #2196f3;
+    }
+    textarea {
+      width: 80%;
+      height: 150px;
+      margin: 10px 0;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Quick Tools</h1>
+    <p>Free Online Tools for Fun & Productivity</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showTool('home')">Home</a>
+    <a href="#" onclick="showTool('spacebar')">Spacebar Counter</a>
+    <a href="#" onclick="showTool('cps')">CPS Test</a>
+    <a href="#" onclick="showTool('wordCounter')">Word Counter</a>
+    <a href="#" onclick="showTool('stopwatch')">Stopwatch</a>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="tool active">
+    <h2>Welcome to Quick Tools</h2>
+    <p>Choose a tool from above and start using it instantly 🚀</p>
+  </div>
+
+  <!-- SPACEBAR COUNTER -->
+  <div id="spacebar" class="tool">
+    <h2>Spacebar Counter</h2>
+    <div id="counter">0</div>
+    <button onclick="resetCounter()">Reset</button>
+    <p>Press the <b>Spacebar</b> to increase the count</p>
+  </div>
+
+  <!-- CPS TEST -->
+  <div id="cps" class="tool">
+    <h2>Clicks Per Second (CPS) Test</h2>
+    <p>Click as fast as you can in 5 seconds!</p>
+    <div id="cpsCount">0</div>
+    <button id="cpsBtn" onclick="startCPS()">Start Test</button>
+  </div>
+
+  <!-- WORD COUNTER -->
+  <div id="wordCounter" class="tool">
+    <h2>Word & Character Counter</h2>
+    <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+    <p>Words: <span id="wordCount">0</span></p>
+    <p>Characters: <span id="charCount">0</span></p>
+  </div>
+
+  <!-- STOPWATCH -->
+  <div id="stopwatch" class="tool">
+    <h2>Stopwatch</h2>
+    <div id="timerDisplay">0.0 s</div>
+    <button onclick="startStopwatch()">Start</button>
+    <button onclick="stopStopwatch()">Stop</button>
+    <button onclick="resetStopwatch()">Reset</button>
+  </div>
+
+  <script>
+    // TOOL NAVIGATION
+    function showTool(toolId) {
+      document.querySelectorAll('.tool').forEach(tool => tool.classList.remove('active'));
+      document.getElementById(toolId).classList.add('active');
+    }
+
+    // SPACEBAR COUNTER
+    let count = 0;
+    document.body.addEventListener("keydown", function(event) {
+      if (event.code === "Space" && document.getElementById("spacebar").classList.contains("active")) {
+        event.preventDefault();
+        count++;
+        document.getElementById("counter").textContent = count;
+      }
+    });
+    function resetCounter() {
+      count = 0;
+      document.getElementById("counter").textContent = count;
+    }
+
+    // CPS TEST
+    let cpsCount = 0, cpsTimer, cpsActive = false;
+    function startCPS() {
+      if (cpsActive) return;
+      cpsCount = 0;
+      cpsActive = true;
+      document.getElementById("cpsCount").textContent = cpsCount;
+      document.getElementById("cpsBtn").textContent = "Click!";
+      cpsTimer = setTimeout(() => {
+        cpsActive = false;
+        document.getElementById("cpsBtn").textContent = "Start Test";
+        alert("Your CPS: " + (cpsCount / 5).toFixed(2));
+      }, 5000);
+    }
+    document.getElementById("cpsBtn").addEventListener("click", function() {
+      if (cpsActive) {
+        cpsCount++;
+        document.getElementById("cpsCount").textContent = cpsCount;
+      }
+    });
+
+    // WORD COUNTER
+    document.getElementById("textInput").addEventListener("input", function() {
+      let text = this.value.trim();
+      let words = text.length > 0 ? text.split(/\s+/).length : 0;
+      let chars = text.length;
+      document.getElementById("wordCount").textContent = words;
+      document.getElementById("charCount").textContent = chars;
+    });
+
+    // STOPWATCH
+    let stopwatchInterval, stopwatchTime = 0;
+    function startStopwatch() {
+      if (stopwatchInterval) return;
+      stopwatchInterval = setInterval(() => {
+        stopwatchTime += 0.1;
+        document.getElementById("timerDisplay").textContent = stopwatchTime.toFixed(1) + " s";
+      }, 100);
+    }
+    function stopStopwatch() {
+      clearInterval(stopwatchInterval);
+      stopwatchInterval = null;
+    }
+    function resetStopwatch() {
+      stopStopwatch();
+      stopwatchTime = 0;
+      document.getElementById("timerDisplay").textContent = "0.0 s";
+    }
+  </script>
+</body>
+</html>
